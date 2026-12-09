@@ -1,6 +1,6 @@
 # Agricare
 install pgAdmin4 or use postgreSQL (datasets and tabular rep) , postman (api testing), django (python virtual environment)
-url to run: http://127.0.0.1:5500/index.html
+url to run: (http://127.0.0.1:5500/agricare-frontend/index.html)
 
 1. VS Code (Code Editor & Frontend)
 What to have installed: Visual Studio Code along with the Live Server extension (for previewing HTML pages locally).
