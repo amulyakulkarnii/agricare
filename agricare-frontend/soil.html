@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriCare - Soil Health Input</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">🌿 AgriCare</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="soil.html" class="active">Soil Test</a>
+            <a href="crop.html">Crop & Season</a>
+            <a href="pest.html">Pest & Health</a>
+            <a href="reports.html">My Saved Reports</a>
+        </nav>
+    </header>
+
+    <!-- Main Content Form Section -->
+    <section class="form-section">
+        <div class="form-container">
+            <h2>Enter Your Soil Test Details</h2>
+            <p class="form-subtitle">Look at your physical soil health card or lab report and fill in the values below.</p>
+
+            <form action="#" method="POST">
+                
+                <div class="form-group">
+                    <label for="location">Village / District Name:</label>
+                    <input type="text" id="location" placeholder="e.g., Ramanagara District" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="area">Field Size (in Acres):</label>
+                    <input type="number" id="area" placeholder="e.g., 2.5" step="0.1" required>
+                </div>
+
+                <hr class="divider">
+
+                <h3>Soil Test Values from Your Report</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ph">Soil pH (Acidity Level):</label>
+                        <input type="number" id="ph" placeholder="e.g., 6.5" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ec">Electrical Conductivity (EC):</label>
+                        <input type="number" id="ec" placeholder="e.g., 0.5" step="0.01">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="carbon">Organic Carbon (%):</label>
+                        <input type="number" id="carbon" placeholder="e.g., 0.75" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="nitrogen">Nitrogen (N):</label>
+                        <input type="text" id="nitrogen" placeholder="Low / Medium / High">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phosphorus">Phosphorus (P):</label>
+                        <input type="text" id="phosphorus" placeholder="Low / Medium / High">
+                    </div>
+                    <div class="form-group">
+                        <label for="potassium">Potassium (K):</label>
+                        <input type="text" id="potassium" placeholder="Low / Medium / High">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="soil-file">Upload Photo of Soil Report (Optional):</label>
+                    <input type="file" id="soil-file" accept="image/*,.pdf">
+                </div>
+
+                <button type="submit" class="btn-primary">Save Soil Details & Continue</button>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AgriCare Project. Built for Smarter Farming.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

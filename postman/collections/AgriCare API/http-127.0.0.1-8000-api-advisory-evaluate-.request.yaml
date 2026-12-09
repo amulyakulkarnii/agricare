@@ -1,0 +1,21 @@
+$kind: http-request
+name: http://127.0.0.1:8000/api/advisory/evaluate/
+description: ""
+url: http://127.0.0.1:8000/api/pests/1/
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \  \"pest_or_symptom_name\": \"Other / Unsure Symptom\",\r
+
+    \  \"description\": \"Unidentified plant or leaf symptom observed in the field.\",\r
+
+    \  \"symptom_image_path\": null,\r
+
+    \  \"is_unclear_or_unlisted\": true\r
+
+    }\r
+
+    \r\n"
+order: 1000

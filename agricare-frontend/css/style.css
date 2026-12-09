@@ -1,0 +1,445 @@
+/* Global Reset & Calm Agri Theme */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f6f5ee;
+    color: #243325;
+    line-height: 1.6;
+}
+
+/* Top Navigation Bar */
+header {
+    background-color: #fbfaf5;
+    border-bottom: 1px solid #e2e5dc;
+    color: #1e4620;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 6%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .logo {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #1e4620;
+    letter-spacing: -0.2px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+}
+
+nav a {
+    color: #3a4d3c;
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 500;
+    padding-bottom: 2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: #1e4620;
+    border-bottom: 2px solid #4CAF50;
+}
+
+/* Soft Blended Hero Section */
+.hero {
+    position: relative;
+    min-height: 460px;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(246, 245, 238, 0.25) 0%,
+            rgba(22, 56, 24, 0.52) 28%,
+            rgba(22, 56, 24, 0.45) 78%,
+            #f6f5ee 100%
+        ),
+        url("../images/field-hero.jpg") center 80% / cover no-repeat,
+        #1e4620;
+    color: #ffffff;
+    text-align: center;
+    padding: 6.5rem 2rem 8.5rem 2rem;
+}
+
+.hero-content {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.22;
+    margin-bottom: 0.9rem;
+    color: #ffffff;
+}
+
+.hero-content p {
+    font-size: 1.08rem;
+    color: #f1f6ef;
+    margin-bottom: 1.8rem;
+}
+
+/* Personalized Signed-In Banner Styling */
+.hero.signed-in-hero {
+    background: linear-gradient(180deg, #eef2e8 0%, #f6f5ee 100%);
+    color: #1e4620;
+    padding: 3rem 2rem 1.5rem 2rem;
+    border-bottom: 1px solid #e3e7dd;
+}
+
+.hero.signed-in-hero h1 {
+    color: #1e4620;
+    font-size: 2.2rem;
+    margin-bottom: 0.4rem;
+}
+
+.hero.signed-in-hero p {
+    color: #4a5d4c;
+    font-size: 1rem;
+    margin-bottom: 0;
+}
+
+.btn-primary {
+    background-color: #4CAF50;
+    color: #ffffff;
+    padding: 0.8rem 1.85rem;
+    border-radius: 6px;
+    border: none;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    cursor: pointer;
+    display: inline-block;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+    background-color: #3d9140;
+    transform: translateY(-1px);
+}
+
+.btn-secondary-outline {
+    background-color: #fbfaf5;
+    color: #1e4620;
+    border: 1px solid #c6d2c5;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-block;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secondary-outline:hover {
+    background-color: #eef4ec;
+    border-color: #4CAF50;
+}
+
+/* Feature Cards Section */
+.features {
+    padding: 3rem 6% 4rem 6%;
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+.features h2 {
+    font-size: 1.65rem;
+    color: #1e4620;
+    margin-bottom: 1.75rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem;
+}
+
+.feature-card {
+    background-color: #ffffff;
+    border: 1px solid #e3e7dd;
+    border-radius: 10px;
+    padding: 1.75rem;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(30, 70, 32, 0.04);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.feature-card:hover {
+    border-color: #9bc49d;
+    transform: translateY(-2px);
+}
+
+.feature-card h3 {
+    color: #1e4620;
+    font-size: 1.18rem;
+    margin-bottom: 0.55rem;
+}
+
+.feature-card p {
+    color: #526354;
+    font-size: 0.94rem;
+    margin-bottom: 1.2rem;
+}
+
+.link-btn {
+    color: #1e4620;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.93rem;
+}
+
+.link-btn:hover {
+    color: #4CAF50;
+    text-decoration: underline;
+}
+
+/* Auth Card Layout (Soft Cream + Blended Sage/Field Edge) */
+.auth-wrapper {
+    min-height: calc(100vh - 140px);
+    padding: 3rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top left, rgba(76, 175, 80, 0.12), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(30, 70, 32, 0.12), transparent 50%),
+        #f6f5ee;
+}
+
+.auth-card {
+    background-color: #fcfbf7;
+    border: 1px solid #e2e6dc;
+    border-radius: 14px;
+    padding: 2.5rem 2.25rem;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 8px 24px rgba(30, 70, 32, 0.06);
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 1.6rem;
+}
+
+.auth-brand .brand-mark {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1e4620;
+    margin-bottom: 0.25rem;
+}
+
+.auth-brand .tagline {
+    font-size: 0.88rem;
+    color: #5f7061;
+    margin-bottom: 1.1rem;
+}
+
+.auth-brand h2 {
+    font-size: 1.55rem;
+    color: #1e4620;
+    margin-bottom: 0.25rem;
+}
+
+.auth-brand p.sub {
+    font-size: 0.92rem;
+    color: #5f7061;
+}
+
+/* Form Sections & Inputs */
+.form-section {
+    padding: 3rem 5%;
+    display: flex;
+    justify-content: center;
+}
+
+.form-container {
+    background-color: #ffffff;
+    border: 1px solid #e3e7dd;
+    border-radius: 10px;
+    padding: 2.25rem;
+    width: 100%;
+    max-width: 720px;
+    box-shadow: 0 2px 10px rgba(30, 70, 32, 0.04);
+}
+
+.form-container h2 {
+    color: #1e4620;
+    margin-bottom: 0.4rem;
+}
+
+.form-subtitle {
+    color: #5f7061;
+    font-size: 0.94rem;
+    margin-bottom: 1.75rem;
+}
+
+.form-group {
+    margin-bottom: 1.15rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #243325;
+    margin-bottom: 0.4rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid #cfd8ce;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #243325;
+    font-size: 0.96rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.14);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid #e5e9e0;
+    margin: 1.5rem 0;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #778778;
+    font-size: 0.82rem;
+    margin: 1.35rem 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e2e6dc;
+}
+
+.auth-divider span {
+    padding: 0 0.75rem;
+}
+
+/* Report Cards & Status Badges */
+.report-card {
+    background-color: #fafbf8;
+    border: 1px solid #e1e6dc;
+    border-left: 4px solid #1e4620;
+    border-radius: 8px;
+    padding: 1.35rem;
+    margin-bottom: 1.1rem;
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.55rem;
+}
+
+.report-date {
+    font-size: 0.84rem;
+    color: #677768;
+}
+
+.badge-verified {
+    background-color: #e6f4ea;
+    color: #1e4620;
+    padding: 0.22rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.badge-organic {
+    background-color: #fef7e0;
+    color: #7a5800;
+    padding: 0.22rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* Footer: Priority Helpline, Bengaluru Lab & Expert Address, Official Email */
+footer {
+    background-color: #163318;
+    color: #dce6dd;
+    padding: 2.5rem 6% 1.5rem 6%;
+    font-size: 0.9rem;
+}
+
+.footer-grid {
+    max-width: 1160px;
+    margin: 0 auto 1.75rem auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-grid h4 {
+    color: #ffffff;
+    font-size: 0.98rem;
+    margin-bottom: 0.55rem;
+}
+
+.footer-grid p {
+    color: #c8d6c9;
+    line-height: 1.55;
+}
+
+.footer-bottom {
+    max-width: 1160px;
+    margin: 0 auto;
+    text-align: center;
+    color: #9bb09d;
+    font-size: 0.84rem;
+}
+
+@media (max-width: 640px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    .hero-content h1 {
+        font-size: 1.95rem;
+    }
+}

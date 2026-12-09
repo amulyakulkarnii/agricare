@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriCare - Pest & Health Advisory</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">🌿 AgriCare</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="soil.html">Soil Test</a>
+            <a href="crop.html">Crop & Season</a>
+            <a href="pest.html" class="active">Pest & Health</a>
+            <a href="reports.html">My Saved Reports</a>
+        </nav>
+    </header>
+
+    <!-- Main Content Form Section -->
+    <section class="form-section">
+        <div class="form-container">
+            <h2>Pest & Symptom Reporting</h2>
+            <p class="form-subtitle">Select the pest problem or plant symptoms you are seeing in your field to get safe treatment recommendations.</p>
+
+            <form id="pest-form">
+                
+                <div class="form-group">
+                    <label for="pest-select">Select Pest or Crop Symptom:</label>
+                    <select id="pest-select" required>
+                        <option value="">-- Choose Pest / Symptom --</option>
+                        <option value="stem-borer">Stem Borer (Common in Rice)</option>
+                        <option value="aphids">Aphids / Plant Lice</option>
+                        <option value="leaf-spot">Brown Leaf Spots / Fungus</option>
+                        <option value="fruit-borer">Fruit Borer (Common in Tomato)</option>
+                        <option value="powdery-mildew">Powdery Mildew</option>
+                        <option value="other">Other / Unsure Symptom</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="symptom-desc">Short Description (Optional):</label>
+                    <textarea id="symptom-desc" rows="3" placeholder="Describe what you notice on the leaves, stem, or roots..." style="width: 100%; padding: 0.75rem; border: 1px solid #ccd9ce; border-radius: 6px; font-family: inherit; background-color: #fafbfc;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="pest-file">Upload Photo of Affected Plant/Leaf (Optional):</label>
+                    <input type="file" id="pest-file" accept="image/*">
+                </div>
+
+                <hr class="divider">
+
+                <div class="advisory-preview-box" style="background: #eaf4eb; padding: 1.5rem; border-radius: 6px; margin-bottom: 1.5rem; border-left: 4px solid #4CAF50;">
+                    <h3 style="color: #1e4620; margin-bottom: 0.5rem; font-size: 1.1rem;">Expected Advisory Output Preview:</h3>
+                    <p style="font-size: 0.9rem; color: #444;">Once submitted, the system will match your crop and pest details to show <strong>Integrated Pest Management (IPM)</strong> practices, safe organic alternatives (like neem oil or bio-fertilizers), and conditional pesticide safety guidelines if verified.</p>
+                </div>
+
+                <button type="submit" class="btn-primary">Generate Final Advisory Report</button>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AgriCare Project. Built for Smarter Farming.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

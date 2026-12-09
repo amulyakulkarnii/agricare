@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriCare - Crop & Season Guide</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">🌿 AgriCare</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="soil.html">Soil Test</a>
+            <a href="crop.html" class="active">Crop & Season</a>
+            <a href="pest.html">Pest & Health</a>
+            <a href="reports.html">My Saved Reports</a>
+        </nav>
+    </header>
+
+    <!-- Main Content Form Section -->
+    <section class="form-section">
+        <div class="form-container">
+            <h2>Select Your Crop & Season</h2>
+            <p class="form-subtitle">Tell us what you are growing right now so we can give you the right care tips.</p>
+
+            <form id="crop-form">
+                
+                <div class="form-group">
+                    <label for="crop-name">Choose Your Crop:</label>
+                    <select id="crop-name" required>
+                        <option value="">-- Select a Crop --</option>
+                        <option value="rice">Rice (Paddy)</option>
+                        <option value="ragi">Ragi (Finger Millet)</option>
+                        <option value="tomato">Tomato</option>
+                        <option value="maize">Maize (Corn)</option>
+                        <option value="groundnut">Groundnut</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="season">Current Farming Season:</label>
+                    <select id="season" required>
+                        <option value="">-- Select Season --</option>
+                        <option value="kharif">Kharif (Monsoon / Rainy Season)</option>
+                        <option value="rabi">Rabi (Winter Season)</option>
+                        <option value="zaid">Zaid (Summer Season)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="growth-stage">Plant Growth Stage:</label>
+                    <select id="growth-stage" required>
+                        <option value="">-- Select Current Stage --</option>
+                        <option value="sowing">Just Planted / Seed Stage</option>
+                        <option value="vegetative">Growing Leaves & Stems</option>
+                        <option value="flowering">Flowering Stage</option>
+                        <option value="fruiting">Harvest / Grain Filling Stage</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Save Crop & Go to Pest Check</button>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AgriCare Project. Built for Smarter Farming.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriCare - Sign In or Register</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌿 AgriCare</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="auth.html" class="active">Sign In / Register</a>
+            <a href="soil.html">Soil Test</a>
+            <a href="crop.html">Crop &amp; Season</a>
+            <a href="pest.html">Pest &amp; Health</a>
+            <a href="reports.html">My Saved Reports</a>
+        </nav>
+    </header>
+
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <div class="brand-mark">🌿 AgriCare</div>
+                <div class="tagline">Right Soil &middot; Right Crop &middot; Safe Care</div>
+                <h2>Welcome Back</h2>
+                <p class="sub">Sign in to view your farm home page</p>
+            </div>
+
+            <!-- Primary Sign-In Form -->
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-id">Mobile Number or Email</label>
+                    <input type="text" id="login-id" placeholder="Enter mobile number or email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-pass">Password</label>
+                    <input type="password" id="login-pass" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.4rem;">Sign In</button>
+            </form>
+
+            <!-- Below Sign-In: Option to Register a New Account -->
+            <div class="auth-divider"><span>OR</span></div>
+
+            <div id="register-trigger-box" style="text-align: center;">
+                <p style="font-size: 0.9rem; color: #526354; margin-bottom: 0.65rem;">New to AgriCare?</p>
+                <button type="button" id="show-register-btn" onclick="toggleRegisterSection()" class="btn-secondary-outline" style="width: 100%;">
+                    Register for a New Account
+                </button>
+            </div>
+
+            <!-- New Account Registration Form (Hidden until clicked below) -->
+            <form id="register-form" style="display: none; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e6dc;">
+                <h3 style="color: #1e4620; font-size: 1.1rem; margin-bottom: 0.9rem; text-align: left;">Create New Farmer Account</h3>
+
+                <div class="form-group">
+                    <label for="reg-name">Your Name</label>
+                    <input type="text" id="reg-name" placeholder="e.g., Ramesh Kumar" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-phone">Mobile Number or Email</label>
+                    <input type="text" id="reg-phone" placeholder="e.g., 9845012345" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-pass">Create Password</label>
+                    <input type="password" id="reg-pass" placeholder="Choose a password" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-location">Village / District</label>
+                        <input type="text" id="reg-location" placeholder="e.g., Ramanagara">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-area">Field Area (Acres)</label>
+                        <input type="number" id="reg-area" placeholder="e.g., 3.5" step="0.1">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%;">Create Account &amp; Go to Home</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>Priority Helpline</h4>
+                <p><strong>+91 (080) 2843-5788</strong><br>Mon–Sat, 8:30 AM – 6:00 PM</p>
+            </div>
+            <div>
+                <h4>Lab Reports &amp; Expert Advisory Address</h4>
+                <p>Soil &amp; Crop Advisory Desk, K.S. Institute of Technology Campus, Raghuvanahalli, Kanakapura Main Road, Bengaluru – 560109</p>
+            </div>
+            <div>
+                <h4>Official Email</h4>
+                <p><a href="mailto:support@agricare-advisory.org" style="color: #a8df8e; text-decoration: none;">support@agricare-advisory.org</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AgriCare. Built for simple, safe farming.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

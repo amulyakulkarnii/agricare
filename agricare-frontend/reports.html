@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriCare - My Saved Reports</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌿 AgriCare</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="auth.html" id="auth-nav-link">Sign In / Register</a>
+            <a href="soil.html">Soil Test</a>
+            <a href="crop.html">Crop &amp; Season</a>
+            <a href="pest.html">Pest &amp; Health</a>
+            <a href="reports.html" class="active">My Saved Reports</a>
+        </nav>
+    </header>
+
+    <section class="form-section">
+        <div class="form-container" style="max-width: 820px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h2>My Saved Reports</h2>
+                    <p class="form-subtitle" style="margin-bottom: 0;">View your soil, crop, and pest advice history or download a CSV copy.</p>
+                </div>
+                <button onclick="exportCSV()" class="btn-primary">Download CSV</button>
+            </div>
+
+            <hr class="divider">
+
+            <div id="reports-list-container"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>Priority Helpline</h4>
+                <p><strong>+91 (080) 2843-5788</strong><br>Mon–Sat, 8:30 AM – 6:00 PM</p>
+            </div>
+            <div>
+                <h4>Lab Reports &amp; Expert Advisory Address</h4>
+                <p>Soil &amp; Crop Advisory Desk, K.S. Institute of Technology Campus, Raghuvanahalli, Kanakapura Main Road, Bengaluru – 560109</p>
+            </div>
+            <div>
+                <h4>Official Email</h4>
+                <p><a href="mailto:support@agricare-advisory.org" style="color: #a8df8e; text-decoration: none;">support@agricare-advisory.org</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AgriCare. Built for simple, safe farming.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
