@@ -1,0 +1,81 @@
+AgriCare:
+
+-> User requirements:
+
+Account & Farm Profile Setup -done
+
+User registration and login system with secure credential handling -credential handling left
+
+Input fields for saving farm location details (district, village) and total field area -done
+
+Profile dashboard to manage farm specifications and personal details
+
+Soil & Environment Data Inputs
+
+Input fields for manual entry of soil-test values (pH, Electrical Conductivity [EC], organic carbon, Nitrogen, Phosphorus, Potassium [N-P-K])
+
+File and photo upload option to attach physical laboratory soil test reports for reference
+
+Soil health status indicator based on entered test metrics
+
+Crop & Seasonal Tracking
+
+Selection menu to choose specific crops supported by the prototype
+
+Dropdown menu to specify the current farming season
+
+Input selection for the plant's current growth stage to match seasonal guidelines
+
+Pest & Symptom Reporting -done
+
+Structured catalog and searchable list of common pests and crop symptoms
+
+Optional image upload feature for affected leaves or plants
+
+Expert referral prompt if the pest symptom is unclear or unlisted
+
+Advisory & Preventive Output Display
+
+Clear dashboard displaying tailored soil health guidance and nutrient management advice
+
+Dedicated section for preventive measures and Integrated Pest Management (IPM) practices
+
+Conditional display for verified, crop-matched pesticide label directions and safety details
+
+Safety fallback screen showing organic and preventive options (along with local expert referrals) when no chemical match is verified
+
+History & Record-Keeping & Export
+
+Save function to store generated advisories securely to the farmer's profile history
+
+History dashboard to revisit past advisories and track previous preventive actions taken
+
+Option to export or download the finalized advisory report (e.g., CSV or PDF format) for offline reference
+
+Accessibility & User Assistance
+
+Simple, intuitive user interface designed for non-technical users
+
+Prepared hooks for future local-language content and voice-assisted navigation
+
+
+
+-> Tech Stack & Languages Checklist
+
+1. Front-End Technologies
+Languages & Markup: React, HTML5, CSS3, and JavaScript
+Purpose: Builds the responsive web interface that farmers interact with to view dashboards, input data, and check reports.
+ 
+2. Back-End Technologies
+
+Framework / Engine: Python with Django REST Framework
+Purpose: Serves as the proposed back-end engine for processing soil analysis, crop info, pest advisory logic, and organic alternatives.
+
+3. Database
+Database Management System: PostgreSQL
+Purpose: Used for reliable, persistent storage of agricultural reference data, user accounts, farm fields, soil reports, and saved advisory records.
+
+4. Development Tools & Environment
+Code Editor / IDE: Visual Studio Code (VS Code)
+Browser: Google Chrome
+Version Control / Testing Tools: Git/GitHub and Postman (implied or standard for API handling)
