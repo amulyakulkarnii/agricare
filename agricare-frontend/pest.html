@@ -49,6 +49,14 @@
                 <div class="form-group">
                     <label for="pest-file">Upload Photo of Affected Plant/Leaf (Optional):</label>
                     <input type="file" id="pest-file" accept="image/*">
+                    <input type="hidden" id="pest-uploaded-file-name" value="None">
+                    <input type="hidden" id="pest-uploaded-file-type" value="">
+                    <input type="hidden" id="pest-uploaded-file-data" value="">
+
+                    <div id="pest-file-preview-box" style="display: none; margin-top: 0.75rem; padding: 0.75rem; border: 1px solid #ccd9ce; border-radius: 6px; background-color: #f6fbf7;">
+                        <p id="pest-file-name" style="margin: 0 0 0.5rem 0; font-size: 0.9rem; font-weight: 600; color: #1e4620;"></p>
+                        <img id="pest-image-preview" src="" alt="Uploaded plant or leaf preview" style="max-width: 240px; max-height: 180px; border-radius: 6px; display: block; object-fit: cover;">
+                    </div>
                 </div>
 
                 <hr class="divider">
@@ -71,6 +79,51 @@
         </div>
     </footer>
 
+    <script>
+        (function () {
+            const fileInput = document.getElementById("pest-file");
+            const previewBox = document.getElementById("pest-file-preview-box");
+            const fileNameLabel = document.getElementById("pest-file-name");
+            const imgPreview = document.getElementById("pest-image-preview");
+            const hiddenName = document.getElementById("pest-uploaded-file-name");
+            const hiddenType = document.getElementById("pest-uploaded-file-type");
+            const hiddenData = document.getElementById("pest-uploaded-file-data");
+
+            if (!fileInput) return;
+
+            fileInput.addEventListener("change", function () {
+                const file = fileInput.files && fileInput.files[0];
+                if (!file) {
+                    hiddenName.value = "None";
+                    hiddenType.value = "";
+                    hiddenData.value = "";
+                    if (previewBox) previewBox.style.display = "none";
+                    if (imgPreview) imgPreview.src = "";
+                    return;
+                }
+
+                hiddenName.value = file.name;
+                hiddenType.value = file.type || "";
+
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    const dataUrl = event.target && event.target.result ? event.target.result : "";
+                    hiddenData.value = dataUrl;
+
+                    if (fileNameLabel) {
+                        fileNameLabel.textContent = "Uploaded File: " + file.name;
+                    }
+                    if (imgPreview && dataUrl) {
+                        imgPreview.src = dataUrl;
+                    }
+                    if (previewBox) {
+                        previewBox.style.display = "block";
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        })();
+    </script>
     <script src="js/script.js"></script>
 </body>
 </html>

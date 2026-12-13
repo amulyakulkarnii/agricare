@@ -8,44 +8,43 @@
 </head>
 <body>
 
-    <!-- Navigation Bar -->
     <header>
         <div class="logo">🌿 AgriCare</div>
         <nav>
             <a href="index.html">Home</a>
+            <a href="auth.html" id="auth-nav-link">Sign In / Register</a>
             <a href="soil.html" class="active">Soil Test</a>
-            <a href="crop.html">Crop & Season</a>
-            <a href="pest.html">Pest & Health</a>
+            <a href="crop.html">Crop &amp; Season</a>
+            <a href="pest.html">Pest &amp; Health</a>
             <a href="reports.html">My Saved Reports</a>
         </nav>
     </header>
 
-    <!-- Main Content Form Section -->
     <section class="form-section">
         <div class="form-container">
             <h2>Enter Your Soil Test Details</h2>
-            <p class="form-subtitle">Look at your physical soil health card or lab report and fill in the values below.</p>
+            <p class="form-subtitle">Upload a photo of your soil report to skip manual typing, or fill in whatever values you have handy.</p>
 
-            <form action="#" method="POST">
-                
+            <form id="soil-form" action="javascript:void(0)" method="GET" onsubmit="return false;">
+
                 <div class="form-group">
-                    <label for="location">Village / District Name:</label>
-                    <input type="text" id="location" placeholder="e.g., Ramanagara District" required>
+                    <label for="location">Village / District / Farm Address (Optional if photo uploaded):</label>
+                    <input type="text" id="location" placeholder="e.g., No. 18, 4th Cross Road, Indiranagar, Bengaluru, Karnataka 560038">
                 </div>
 
                 <div class="form-group">
-                    <label for="area">Field Size (in Acres):</label>
-                    <input type="number" id="area" placeholder="e.g., 2.5" step="0.1" required>
+                    <label for="area">Field Size in Acres (Optional if photo uploaded):</label>
+                    <input type="number" id="area" placeholder="e.g., 1.5" step="0.1">
                 </div>
 
                 <hr class="divider">
 
-                <h3>Soil Test Values from Your Report</h3>
+                <h3>Soil Test Values from Your Report (Optional when uploading report photo)</h3>
 
                 <div class="form-row">
                     <div class="form-group">
                         <label for="ph">Soil pH (Acidity Level):</label>
-                        <input type="number" id="ph" placeholder="e.g., 6.5" step="0.1" required>
+                        <input type="number" id="ph" placeholder="e.g., 6.5" step="0.1">
                     </div>
                     <div class="form-group">
                         <label for="ec">Electrical Conductivity (EC):</label>
@@ -76,23 +75,92 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="soil-file">Upload Photo of Soil Report (Optional):</label>
+                    <label for="soil-file">Upload Photo of Soil Report:</label>
                     <input type="file" id="soil-file" accept="image/*,.pdf">
+                    <input type="hidden" id="soil-uploaded-file-name" value="None">
+                    <input type="hidden" id="soil-uploaded-file-type" value="">
+                    <input type="hidden" id="soil-uploaded-file-data" value="">
+
+                    <div id="soil-file-preview-box" style="display: none; margin-top: 0.75rem; padding: 0.75rem; border: 1px solid #ccd9ce; border-radius: 6px; background-color: #f6fbf7;">
+                        <p id="soil-file-name" style="margin: 0 0 0.5rem 0; font-size: 0.9rem; font-weight: 600; color: #1e4620;"></p>
+                        <img id="soil-image-preview" src="" alt="Uploaded soil report preview" style="max-width: 240px; max-height: 180px; border-radius: 6px; display: block; object-fit: cover;">
+                    </div>
                 </div>
 
-                <button type="submit" class="btn-primary">Save Soil Details & Continue</button>
+                <button type="submit" id="soil-submit-btn" class="btn-primary">Save Soil Details &amp; Continue</button>
 
             </form>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>Priority Helpline</h4>
+                <p><strong>+91 (080) 2843-5788</strong><br>Mon–Sat, 8:30 AM – 6:00 PM</p>
+            </div>
+            <div>
+                <h4>Lab Reports &amp; Expert Advisory Address</h4>
+                <p>No. 18, 4th Cross Road, Indiranagar, Bengaluru, Karnataka 560038</p>
+            </div>
+            <div>
+                <h4>Official Email</h4>
+                <p><a href="mailto:support@agricare-advisory.org" style="color: #a8df8e; text-decoration: none;">support@agricare-advisory.org</a></p>
+            </div>
+        </div>
         <div class="footer-bottom">
             <p>&copy; 2026 AgriCare Project. Built for Smarter Farming.</p>
         </div>
     </footer>
 
+    <script>
+        (function () {
+            const fileInput = document.getElementById("soil-file");
+            const previewBox = document.getElementById("soil-file-preview-box");
+            const fileNameLabel = document.getElementById("soil-file-name");
+            const imgPreview = document.getElementById("soil-image-preview");
+            const hiddenName = document.getElementById("soil-uploaded-file-name");
+            const hiddenType = document.getElementById("soil-uploaded-file-type");
+            const hiddenData = document.getElementById("soil-uploaded-file-data");
+
+            if (!fileInput) return;
+
+            fileInput.addEventListener("change", function () {
+                const file = fileInput.files && fileInput.files[0];
+                if (!file) {
+                    hiddenName.value = "None";
+                    hiddenType.value = "";
+                    hiddenData.value = "";
+                    if (previewBox) previewBox.style.display = "none";
+                    if (imgPreview) imgPreview.src = "";
+                    return;
+                }
+
+                hiddenName.value = file.name;
+                hiddenType.value = file.type || "";
+
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    const dataUrl = event.target && event.target.result ? event.target.result : "";
+                    hiddenData.value = dataUrl;
+
+                    if (fileNameLabel) {
+                        fileNameLabel.textContent = "Uploaded Soil Report: " + file.name;
+                    }
+                    if (imgPreview && dataUrl && (file.type || "").startsWith("image/")) {
+                        imgPreview.src = dataUrl;
+                        imgPreview.style.display = "block";
+                    } else if (imgPreview) {
+                        imgPreview.style.display = "none";
+                    }
+                    if (previewBox) {
+                        previewBox.style.display = "block";
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        })();
+    </script>
     <script src="js/script.js"></script>
 </body>
 </html>

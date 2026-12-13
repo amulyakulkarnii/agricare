@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 AgriCare:
 
 -> User requirements:
@@ -79,7 +79,7 @@ Purpose: Used for reliable, persistent storage of agricultural reference data, u
 4. Development Tools & Environment
 Code Editor / IDE: Visual Studio Code (VS Code)
 Browser: Google Chrome
-=======
+
 AgriCare:
 
 -> User requirements:

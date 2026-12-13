@@ -12,6 +12,20 @@ body {
     line-height: 1.6;
 }
 
+/* Top College Banner */
+.top-college-banner {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #dce6de;
+}
+
+.top-college-banner img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: fill;
+}
+
 /* Top Navigation Bar */
 header {
     background-color: #fbfaf5;
@@ -49,8 +63,7 @@ nav a {
     transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-nav a:hover,
-nav a.active {
+nav a:hover, nav a.active {
     color: #1e4620;
     border-bottom: 2px solid #4CAF50;
 }
@@ -58,20 +71,16 @@ nav a.active {
 /* Soft Blended Hero Section */
 .hero {
     position: relative;
-    min-height: 460px;
-    background:
-        linear-gradient(
-            180deg,
-            rgba(246, 245, 238, 0.25) 0%,
-            rgba(22, 56, 24, 0.52) 28%,
-            rgba(22, 56, 24, 0.45) 78%,
-            #f6f5ee 100%
-        ),
-        url("../images/field-hero.jpg") center 80% / cover no-repeat,
-        #1e4620;
+    background: linear-gradient(
+        180deg,
+        rgba(246, 245, 238, 0.35) 0%,
+        rgba(22, 56, 24, 0.72) 35%,
+        rgba(22, 56, 24, 0.72) 72%,
+        #f6f5ee 100%
+    ), url("../images/field-hero.jpg") center / cover no-repeat, #1e4620;
     color: #ffffff;
     text-align: center;
-    padding: 6.5rem 2rem 8.5rem 2rem;
+    padding: 5.5rem 2rem 4.5rem 2rem;
 }
 
 .hero-content {
@@ -211,17 +220,16 @@ nav a.active {
     text-decoration: underline;
 }
 
-/* Auth Card Layout (Soft Cream + Blended Sage/Field Edge) */
+/* Auth Card Layout */
 .auth-wrapper {
     min-height: calc(100vh - 140px);
     padding: 3rem 1.5rem;
     display: flex;
     justify-content: center;
     align-items: center;
-    background:
-        radial-gradient(circle at top left, rgba(76, 175, 80, 0.12), transparent 45%),
-        radial-gradient(circle at bottom right, rgba(30, 70, 32, 0.12), transparent 50%),
-        #f6f5ee;
+    background: radial-gradient(circle at top left, rgba(76, 175, 80, 0.12), transparent 45%),
+                radial-gradient(circle at bottom right, rgba(30, 70, 32, 0.12), transparent 50%),
+                #f6f5ee;
 }
 
 .auth-card {
@@ -398,7 +406,7 @@ nav a.active {
     font-weight: 600;
 }
 
-/* Footer: Priority Helpline, Bengaluru Lab & Expert Address, Official Email */
+/* Footer */
 footer {
     background-color: #163318;
     color: #dce6dd;
@@ -439,6 +447,7 @@ footer {
     .form-row {
         grid-template-columns: 1fr;
     }
+
     .hero-content h1 {
         font-size: 1.95rem;
     }
